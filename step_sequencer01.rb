@@ -4,25 +4,24 @@ use_midi_defaults port: "usb_midi_interface"
 
 SCALE = :f
 
-
 PATTERN = {
-  :drum1  => "x---x---x---x---",
-  :drum2  => "--x---x---x---x-",
-  :drum3  => "----x--x-----x-x",
-  :drum4  => "--x-x------x-x--",
+  :drum1  => "----------------",
+  :drum2  => "----------------",
+  :drum3  => "----------------",
+  :drum4  => "----------------",
   :drum5  => "-x-x-x-x-x-x-x-x",
-  :drum6  => "------x-x-x-----",
-  :bass1  => "-x-xx--xx--xx-xx",
-  :synth1 => "x----x----x--x--",
-  :synth2 => "-x-x--------x---",
+  :drum6  => "----------------",
+  :bass1  => "----------------",
+  :synth1 => "----------------",
+  :synth2 => "----------------",
 }
 
-def play_notes(steps, midi_channel)
+def play_notes(steps, midi_channel, note=:c3)
   current_step = 0
   16.times do |index|
     step = steps[current_step]
     
-    midi note(:c3), sustain: 0.25, port: "usb_midi_interface", channel: midi_channel if step !='-'
+    midi note(note), sustain: 0.25, port: "usb_midi_interface", channel: midi_channel if step !='-'
     
     current_step = (current_step + 1) % steps.length
     
@@ -63,15 +62,15 @@ end
 
 live_loop :bass1 do
   link
-  play_notes(PATTERN[:bass1], 7)
+  play_notes(PATTERN[:bass1], 7, :eb2)
 end
 
 live_loop :synth1 do
   link
-  play_notes(PATTERN[:synth1], 8)
+  play_notes(PATTERN[:synth1], 8, :eb3)
 end
 
 live_loop :synth2 do
   link
-  play_notes(PATTERN[:synth2], 9)
+  play_notes(PATTERN[:synth2], 9, :bb2)
 end
